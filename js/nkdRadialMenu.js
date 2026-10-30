@@ -1551,7 +1551,11 @@ app.registerExtension({
         const btn = document.createElement("button")
         btn.textContent = "Configure Radial Menu"
         btn.style.cssText = "padding:4px 12px;border-radius:6px;background:#7F77DD;color:#fff;border:none;cursor:pointer;"
-        btn.addEventListener("click", () => openConfigModal())
+        // The Settings dialog is modal and would block ours: close it first.
+        btn.addEventListener("click", () => {
+          document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }))
+          openConfigModal()
+        })
         tdBtn.appendChild(btn)
         tr.appendChild(tdLabel)
         tr.appendChild(tdBtn)
