@@ -1533,7 +1533,8 @@ app.registerExtension({
 
     app.ui?.settings?.addSetting({
       id: SETTING_PREFIX + "Palette",
-      name: "Radial Menu Color Palette",
+      name: "Color palette",
+      category: ["NKD", "Radial Menu", "Color palette"],
       type: "combo",
       defaultValue: "ink",
       options: PALETTES,
@@ -1542,24 +1543,19 @@ app.registerExtension({
     app.ui?.settings?.addSetting({
       id: SETTING_PREFIX + "Config",
       defaultValue: null,
-      name: "NKD Radial Menu settings",
+      name: "Categories",
+      category: ["NKD", "Radial Menu", "Categories"],
       type: () => {
-        const tr = document.createElement("tr")
-        const tdLabel = document.createElement("td")
-        tdLabel.innerHTML = "<div>NKD Radial Menu — configure categories</div>"
-        const tdBtn = document.createElement("td")
         const btn = document.createElement("button")
-        btn.textContent = "Configure Radial Menu"
-        btn.style.cssText = "padding:4px 12px;border-radius:6px;background:#7F77DD;color:#fff;border:none;cursor:pointer;"
+        btn.textContent = "Configure…"
+        // Same look as ComfyUI's own setting inputs.
+        btn.style.cssText = "padding:6px 12px;border-radius:var(--radius-lg);background:var(--secondary);color:var(--foreground);font-size:var(--text-sm);border:none;cursor:pointer"
         // The Settings dialog is modal and would block ours: close it first.
         btn.addEventListener("click", () => {
           document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }))
           openConfigModal()
         })
-        tdBtn.appendChild(btn)
-        tr.appendChild(tdLabel)
-        tr.appendChild(tdBtn)
-        return tr
+        return btn
       },
     })
 

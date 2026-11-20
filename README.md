@@ -39,11 +39,11 @@ git clone https://github.com/Nekodificador/NKD-Radial-Menu.git
 <img width="694" height="921" alt="image" src="https://github.com/user-attachments/assets/d76b16cd-d3bc-4baa-aed0-8ef950fc5c7c" />
 
 
-Open **Settings** in ComfyUI. You'll find two entries under NKD Radial Menu:
+Open **Settings → NKD → Radial Menu** in ComfyUI. You'll find two entries:
 
-**Color Palette** chooses the look of the menu. Five built-in palettes: `nkd` (colorful), `ink` (dark monochrome, the default), `paper` (light monochrome), `warm`, and `cool`.
+**Color palette** chooses the look of the menu. Five built-in palettes: `nkd` (colorful), `ink` (dark monochrome, the default), `paper` (light monochrome), `warm`, and `cool`.
 
-**Configure Radial Menu** opens a modal where you can:
+**Categories → Configure…** opens a modal where you can:
 
 - Add, remove and reorder categories (up to 8)
 - Drag categories on the radial preview to rearrange them
