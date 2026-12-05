@@ -1,6 +1,6 @@
 [project]
 name = "comfyui-nkd-radial-menu"
-version = "1.2.4"
+version = "1.2.5"
 description = "Radial marking menu for ComfyUI. Alt+Click to open, hold-drag-release to select and place nodes."
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
@@ -11,4 +11,5 @@ Repository = "https://github.com/Nekodificador/ComfyUI-NKD-Radial-Menu"
 [tool.comfy]
 PublisherId = "nekodificador"
 DisplayName = "NKD Radial Menu"
+Banner = "https://raw.githubusercontent.com/Nekodificador/ComfyUI-NKD-Radial-Menu/master/assets/banner.svg"
 Icon = ""
