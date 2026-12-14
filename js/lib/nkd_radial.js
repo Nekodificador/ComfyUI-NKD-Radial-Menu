@@ -770,6 +770,6 @@
   }
 
   if (typeof module !== 'undefined' && module.exports) module.exports = nkdRadial;
-  else root.nkdRadial = nkdRadial;
+  else if (!root.nkdRadial) root.nkdRadial = nkdRadial;
 
 })(typeof globalThis !== 'undefined' ? globalThis : this);

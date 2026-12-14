@@ -1,5 +1,7 @@
 import { app } from "../../scripts/app.js"
 import { api } from "../../scripts/api.js"
+// Sets the nkdRadial global (menu + icon data).
+import "./lib/lucide_data.js"
 
 const SETTING_PREFIX = "NKD Radial Menu."
 
@@ -21,25 +23,6 @@ const DEFAULT_CATS = [
   { key:"advanced", label:"Advanced", color:"#f0a64f", icon:"settings",
     values:["Reroute","Note","PrimitiveNode","SetNode","GetNode"] },
 ]
-
-// ─── Dynamic script loader ─────────────────────────────────────────────────
-
-async function loadClassicScript(src) {
-  const url = new URL(src, import.meta.url).href
-  const r = await fetch(url)
-  if (!r.ok) throw new Error(`Failed to load ${src}: ${r.status}`)
-  const code = await r.text()
-  new Function(code)()
-}
-
-let scriptsReady = null
-function ensureScripts() {
-  if (!scriptsReady) {
-    scriptsReady = loadClassicScript("lib/nkd_radial.dat")
-      .then(() => loadClassicScript("lib/lucide_data.dat"))
-  }
-  return scriptsReady
-}
 
 // ─── State ──────────────────────────────────────────────────────────────────
 
@@ -450,7 +433,10 @@ function getIconData() { return (typeof nkdRadial !== "undefined" && nkdRadial.I
 function getIconCats() { return (typeof nkdRadial !== "undefined" && nkdRadial.ICON_CATS) || {} }
 function getIconTags() { return (typeof nkdRadial !== "undefined" && nkdRadial.ICON_TAGS) || {} }
 
-function esc(s) { return s.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;") }
+// Colors come from settings or imported files: keep only #rrggbb.
+function safeColor(c) { return typeof c === "string" && /^#[0-9a-f]{6}$/i.test(c) ? c : "#888888" }
+
+function esc(s) { return String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;") }
 
 function iconSvg(name, size) {
   const s = size || 18
@@ -1055,7 +1041,7 @@ function renderCatEdit() {
 
   let html = `<div class="nkd-name-color">`
     + `<div class="nkd-field"><label>Name</label><input type="text" id="nkdEditName" value="${esc(c.label)}"></div>`
-    + `<div class="nkd-field"><label>Color</label><input type="color" id="nkdEditColor" value="${c.color}"></div>`
+    + `<div class="nkd-field"><label>Color</label><input type="color" id="nkdEditColor" value="${esc(c.color)}"></div>`
     + `</div>`
     + `<div class="nkd-name-color">`
     + `<div class="nkd-field"><label>Icon</label>`
@@ -1476,7 +1462,7 @@ function buildModalDOM() {
         const data = JSON.parse(reader.result)
         if (Array.isArray(data) && data.length) {
           editCats = data.map(c => ({
-            key:c.key||"", label:c.label||"", color:c.color||"#888", icon:c.icon||"",
+            key:c.key||"", label:c.label||"", color:safeColor(c.color), icon:c.icon||"",
             values:(c.values||[]).map(v => valObj(v))
           }))
           editIdx = 0
@@ -1492,12 +1478,11 @@ function buildModalDOM() {
 }
 
 async function openConfigModal() {
-  await ensureScripts()
   await loadTemplates()
   buildModalDOM()
   cats = loadConfig()
   editCats = cats.map(c => ({
-    key:c.key, label:c.label, color:c.color, icon:c.icon||"",
+    key:c.key, label:c.label, color:safeColor(c.color), icon:c.icon||"",
     values:(c.values||[]).map(v => valObj(v))
   }))
   editIdx = editCats.length ? 0 : -1
@@ -1522,7 +1507,6 @@ app.registerExtension({
 
   setup() {
     cats = loadConfig()
-    ensureScripts()
 
     app.ui?.settings?.addSetting({
       id: SETTING_PREFIX + "Categories",
