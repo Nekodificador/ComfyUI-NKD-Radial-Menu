@@ -15,7 +15,7 @@ If you're already dragging an output and press Alt, the menu opens with the link
 
 It stays out of the way of ComfyUI's own Alt shortcuts. Alt+Click on a node, on a link (to add a reroute) or while dragging a reroute does what it always did; the menu only opens on empty canvas.
 
-If you pick a node that isn't installed (say, from a configuration a friend shared), a toast tells you which node is missing so you can look it up in the Manager.
+If you pick a node that isn't installed (say, from a configuration a friend shared), a toast tells you which node is missing.
 
 The wheel can also hold your ComfyUI **Node Templates** (the ones you save with "Save Selected as Template"). Pick one and the whole template, links included, lands where you opened the menu.
 
@@ -31,7 +31,7 @@ Clone into your `custom_nodes` folder and restart ComfyUI:
 
 ```bash
 cd ComfyUI/custom_nodes
-git clone https://github.com/Nekodificador/NKD-Radial-Menu.git
+git clone https://github.com/Nekodificador/ComfyUI-NKD-Radial-Menu.git
 ```
 
 ## Configuration
@@ -86,7 +86,7 @@ The extension includes an MCP server that lets any MCP-compatible agent (Claude 
 ### Setup
 
 ```bash
-cd ComfyUI/custom_nodes/NKD-Radial-Menu/mcp
+cd ComfyUI/custom_nodes/ComfyUI-NKD-Radial-Menu/mcp
 npm install
 ```
 
@@ -95,7 +95,7 @@ Then add the server to your MCP client config:
 **Claude Code** (run from your project directory):
 
 ```bash
-claude mcp add nkd-radial-menu -- node ComfyUI/custom_nodes/NKD-Radial-Menu/mcp/mcp_server.mjs
+claude mcp add nkd-radial-menu -- node ComfyUI/custom_nodes/ComfyUI-NKD-Radial-Menu/mcp/mcp_server.mjs
 ```
 
 **Claude Desktop** (`claude_desktop_config.json`):
@@ -105,7 +105,7 @@ claude mcp add nkd-radial-menu -- node ComfyUI/custom_nodes/NKD-Radial-Menu/mcp/
   "mcpServers": {
     "nkd-radial-menu": {
       "command": "node",
-      "args": ["C:/path/to/ComfyUI/custom_nodes/NKD-Radial-Menu/mcp/mcp_server.mjs"]
+      "args": ["C:/path/to/ComfyUI/custom_nodes/ComfyUI-NKD-Radial-Menu/mcp/mcp_server.mjs"]
     }
   }
 }
@@ -136,4 +136,4 @@ GPL-3.0. See [LICENSE](LICENSE).
 
 ## Credits
 
-- [Lucide](https://lucide.dev/) for the icon set
+- [Lucide](https://lucide.dev/) for the icon set, part of it from [Feather](https://feathericons.com/). See [their licenses](js/lib/lucide_LICENSE.txt)

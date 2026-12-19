@@ -91,7 +91,7 @@ function addNodeAt(nodeType, canvasX, canvasY, defaults) {
   if (!nodeType) return null
   const node = LiteGraph.createNode(nodeType)
   if (!node) {
-    toast("warn", "Missing node", `"${nodeType}" is not installed. Search for it in ComfyUI Manager to install.`)
+    toast("warn", "Missing node", `"${nodeType}" is not available in this ComfyUI. The node pack that provides it may not be installed.`)
     return null
   }
   if (defaults) {
@@ -951,8 +951,9 @@ function positionGrid(grid, btn) {
 function markActive(gridId, current) {
   const grid = document.getElementById(gridId)
   if (!grid) return
+  const ICONS = getIconData() // same drawing, not same name: saved menus may use an old one
   grid.querySelectorAll(".nkd-icon-cell").forEach(cell => {
-    cell.classList.toggle("active", cell.dataset.icon === (current || ""))
+    cell.classList.toggle("active", ICONS[cell.dataset.icon] === ICONS[current])
   })
 }
 
